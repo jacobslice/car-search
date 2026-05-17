@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2451c4"/>
+  <g fill="#ffffff">
+    <path d="M120 280 L120 230 Q120 200 150 200 L362 200 Q392 200 392 230 L392 280 Q392 320 352 320 L160 320 Q120 320 120 280 Z" opacity="0.95"/>
+    <path d="M165 200 L195 140 Q200 130 215 130 L297 130 Q312 130 317 140 L347 200 Z" opacity="0.85"/>
+    <circle cx="175" cy="320" r="32" fill="#1a1f2c"/>
+    <circle cx="175" cy="320" r="18" fill="#ffffff"/>
+    <circle cx="337" cy="320" r="32" fill="#1a1f2c"/>
+    <circle cx="337" cy="320" r="18" fill="#ffffff"/>
+  </g>
+  <text x="256" y="430" font-family="-apple-system, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff" text-anchor="middle">$$</text>
+</svg>

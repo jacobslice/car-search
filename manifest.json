@@ -1,0 +1,19 @@
+{
+  "name": "Vehicle Comparison Matrix",
+  "short_name": "Car Search",
+  "description": "Used SUV/crossover comparison — East Valley AZ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#2451c4",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
