@@ -133,6 +133,27 @@
   .score-50 { background: #fdd2b5; color: #963700; }
   .score-low { background: #f8c8c8; color: #9c1f1f; }
 
+  /* Add-listing form */
+  .add-listing { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .add-listing summary { cursor: pointer; padding: 6px 0; font-size: 14px; user-select: none; }
+  .add-listing summary:hover { color: var(--accent); }
+  .add-listing[open] summary { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; }
+  .add-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .add-grid input, .add-grid select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: white; color: var(--ink); font-family: inherit; }
+  .add-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .add-actions button { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: white; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .add-actions button[type="button"] { background: white; color: var(--ink); border-color: var(--border); }
+  .add-actions button:hover { opacity: 0.9; }
+
+  /* Per-row remove (hide/delete) button */
+  .row-remove { color: #c0c5cd; background: none; border: none; cursor: pointer; font-size: 14px; padding: 2px 6px; margin-left: 4px; vertical-align: middle; }
+  .row-remove:hover { color: var(--bad); }
+  tr.custom-row { background: #ebf2ff !important; }
+  tr.custom-row td { background: transparent !important; }
+  tr.custom-row::before { content: ''; }
+  .custom-tag { display: inline-block; background: var(--accent); color: white; font-size: 9px; padding: 2px 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+
   /* Star button + starred row */
   .star-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: #c0c5cd; margin-right: 6px; padding: 0 4px; vertical-align: middle; line-height: 1; transition: color 0.15s; }
   .star-btn:hover { color: #ffb800; }
@@ -199,8 +220,36 @@
   </div>
 </section>
 
-<h2 style="margin-top: 20px;">Unified vehicle matrix — 58 listings</h2>
-<p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Score column rates each vehicle 0–100 based on total cost, reliability, AZ-local, accidents, owners, fuel type, deal rating, year, and mileage. Click any column header to sort. 🔹 = original May 15 entries.</p>
+<h2 style="margin-top: 20px;">Unified vehicle matrix — 62+ listings</h2>
+<p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Score column rates each vehicle 0–100 based on total cost, reliability, AZ-local, accidents, owners, fuel type, deal rating, year, and mileage. Click any column header to sort. 🔹 = original May 15 entries. Use <strong>+ Add a vehicle</strong> below to add listings yourself — they save to this device and survive page reloads.</p>
+
+<details class="add-listing">
+  <summary><strong>+ Add a vehicle</strong> &nbsp; <span style="color: var(--muted); font-weight: normal;">stored on this device, no server needed</span></summary>
+  <div class="add-grid">
+    <label>Year <input type="number" id="addYear" placeholder="2024" min="2010" max="2026"></label>
+    <label>Make <input type="text" id="addMake" placeholder="Mazda" list="makeOptions"></label>
+    <datalist id="makeOptions">
+      <option value="Acura"><option value="Alfa Romeo"><option value="Audi"><option value="BMW"><option value="Chevrolet"><option value="Ford"><option value="GMC"><option value="Honda"><option value="Hyundai"><option value="INFINITI"><option value="Kia"><option value="Lincoln"><option value="Mazda"><option value="Subaru"><option value="Toyota"><option value="Volvo">
+    </datalist>
+    <label>Model + Trim <input type="text" id="addModel" placeholder="CX-5 S Preferred AWD"></label>
+    <label>Price ($) <input type="number" id="addPrice" placeholder="25000"></label>
+    <label>Mileage <input type="number" id="addMiles" placeholder="40000"></label>
+    <label>City <input type="text" id="addCity" placeholder="Chandler"></label>
+    <label>State <input type="text" id="addState" value="AZ" maxlength="2" style="text-transform: uppercase;"></label>
+    <label>Dealer <input type="text" id="addDealer" placeholder="Berge Mazda"></label>
+    <label>Fuel <select id="addFuel"><option>Regular</option><option>Hybrid</option><option>Premium</option></select></label>
+    <label>Deal <select id="addDeal"><option value="">—</option><option>Great</option><option>Good</option><option>Fair</option><option>CarMax</option></select></label>
+    <label>Below market $ <input type="number" id="addBelow" placeholder="0 or negative" value="0"></label>
+    <label>CarGurus URL <input type="url" id="addUrl" placeholder="https://www.cargurus.com/Cars/link/..."></label>
+    <label>Flags / notes <input type="text" id="addNotes" placeholder="1 accident, rental, etc"></label>
+  </div>
+  <div class="add-actions">
+    <button onclick="submitAddListing()">+ Add to matrix</button>
+    <button onclick="resetAddForm()" type="button" style="background: white;">Clear form</button>
+    <span id="addStatus" style="color: var(--good); font-weight: 500;"></span>
+  </div>
+  <p style="color: var(--muted); font-size: 12px; margin-top: 12px;">Tip: paste the CarGurus URL, then fill in the rest. Vehicle stays on this device only (uses browser localStorage). Use the 🗑️ icon at the right of any row to remove it.</p>
+</details>
 
 <div class="filter-panel">
   <h3>Filters</h3>
@@ -292,6 +341,10 @@
 <tr><td>🔹 2022 Volvo XC40 T5 R-Design AWD</td><td class="num">$23,197</td><td class="num">80,719</td><td>Gilbert, AZ</td><td>Good</td><td class="num cell-good">−$1,407</td><td>Premium</td><td class="num cell-bad">$20,843</td><td>+$699 doc fee, premium fuel, no warranty</td><td><a href="https://www.cargurus.com/Cars/share/444214597" target="_blank">→</a></td></tr>
 <tr><td>🔹 2023 Audi Q3 quattro Premium S Line</td><td class="num">$21,497</td><td class="num">54,829</td><td>Gilbert, AZ</td><td>Great</td><td class="num cell-good">−$2,771</td><td>Premium</td><td class="num cell-bad">$16,729</td><td>Premium fuel, Enterprise 12mo warranty</td><td><a href="https://www.cargurus.com/Cars/link/440224929" target="_blank">→</a></td></tr>
 <tr><td>🔹 2023 Audi Q3 quattro Premium S Line (rental)</td><td class="num">$20,195</td><td class="num">62,699</td><td>Chandler, AZ</td><td>Great</td><td class="num cell-good">−$2,405</td><td>Premium</td><td class="num cell-bad">$17,095</td><td>RENTAL hist, 2 owners, premium fuel</td><td><a href="https://www.cargurus.com/details/426953845" target="_blank">→</a></td></tr>
+<tr><td>2023 Volvo XC60 B5 Plus Bright Theme AWD</td><td class="num">$26,149</td><td class="num">79,407</td><td>Houston, TX</td><td>Good</td><td class="num">$0</td><td>Premium</td><td class="num cell-ok">$17,000</td><td>OOS, premium fuel</td><td><a href="https://www.cargurus.com/Cars/share/440575980" target="_blank">→</a></td></tr>
+<tr><td>2024 Volvo XC60 B5 Plus Dark Theme AWD</td><td class="num">$25,998</td><td class="num">69,951</td><td>Merrillville, IN</td><td>Great</td><td class="num cell-good">−$3,468</td><td>Premium</td><td class="num cell-ok">$17,000</td><td>OOS, premium fuel</td><td><a href="https://www.cargurus.com/Cars/link/448300961" target="_blank">→</a></td></tr>
+<tr><td>2022 Ford Bronco Sport Outer Banks AWD</td><td class="num">$25,342</td><td class="num">40,121</td><td>Las Vegas, NV</td><td>Good</td><td class="num cell-good">−$754</td><td>Regular</td><td class="num cell-ok">$17,000</td><td>OOS</td><td><a href="https://www.cargurus.com/Cars/share/444501475" target="_blank">→</a></td></tr>
+<tr><td>2023 Toyota RAV4 LE AWD</td><td class="num">$25,765</td><td class="num">81,163</td><td>Chandler, AZ</td><td>Fair</td><td class="num cell-good">−$239</td><td>Regular</td><td class="num cell-good">$13,500</td><td>2 owners, high mi</td><td><a href="https://www.cargurus.com/Cars/link/446306521" target="_blank">→</a></td></tr>
 <tr><td>2023 Toyota RAV4 Hybrid LE</td><td class="num">$26,320</td><td class="num">81,401</td><td>Houston, TX</td><td>Fair</td><td class="num">$0</td><td>Hybrid</td><td class="num cell-good">$13,500</td><td>OOS, high mi</td><td><a href="https://www.cargurus.com/Cars/link/448131545" target="_blank">→</a></td></tr>
 <tr><td>2025 Chevy Trailblazer RS</td><td class="num">$24,098</td><td class="num">23,459</td><td>Palmetto Bay, FL</td><td>Great</td><td class="num cell-good">−$3,411</td><td>Regular</td><td class="num cell-good">$13,589</td><td>OOS</td><td><a href="https://www.cargurus.com/Cars/link/447946852" target="_blank">→</a></td></tr>
 <tr><td>2022 Kia Sorento PHEV SX Prestige</td><td class="num">$23,500</td><td class="num">81,321</td><td>Albuquerque, NM</td><td>Good</td><td class="num cell-good">−$2,179</td><td>Hybrid</td><td class="num cell-good">$13,821</td><td>OOS, high mi, 2 owners</td><td><a href="https://www.cargurus.com/Cars/link/440390318" target="_blank">→</a></td></tr>
@@ -796,6 +849,10 @@
     '447528511': {d:'Larry H. Miller Ford Mesa', c:'Mesa', s:'AZ'},
     '447246388': {d:'Van Chevrolet Buick GMC', c:'Scottsdale', s:'AZ'},
     '446454003': {d:'Chapman Ford', c:'Scottsdale', s:'AZ'},
+    '440575980': {d:'Unique Auto Group', c:'Houston', s:'TX'},
+    '448300961': {d:'CarMax Merrillville', c:'Merrillville', s:'IN'},
+    '444501475': {d:'AutoNation Honda East Las Vegas', c:'Las Vegas', s:'NV'},
+    '446306521': {d:'STG Auto Group of Chandler', c:'Chandler', s:'AZ'},
     // Original May 15 entries
     '28792676':  {d:'CarMax Phoenix Gilbert', c:'Gilbert', s:'AZ'},
     '447417253': {d:'Used car dealer Chandler', c:'Chandler', s:'AZ'},
@@ -820,6 +877,215 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
 
+  // === Custom listings (user-added via form) + Hidden listings ===
+  const CUSTOM_KEY = 'carSearchCustom_v1';
+  const HIDDEN_KEY = 'carSearchHidden_v1';
+
+  function getCustomListings() { try { return JSON.parse(localStorage.getItem(CUSTOM_KEY)) || []; } catch { return []; } }
+  function setCustomListings(arr) { localStorage.setItem(CUSTOM_KEY, JSON.stringify(arr)); }
+  function getHiddenIds() { try { return JSON.parse(localStorage.getItem(HIDDEN_KEY)) || []; } catch { return []; } }
+  function setHiddenIds(arr) { localStorage.setItem(HIDDEN_KEY, JSON.stringify(arr)); }
+
+  function submitAddListing() {
+    const get = (id) => document.getElementById(id).value.trim();
+    const year = get('addYear');
+    const make = get('addMake');
+    const model = get('addModel');
+    const price = parseFloat(get('addPrice'));
+    const miles = parseFloat(get('addMiles'));
+    const city = get('addCity');
+    const state = get('addState').toUpperCase();
+    const dealer = get('addDealer');
+    const fuel = get('addFuel');
+    const deal = get('addDeal');
+    const belowMkt = parseFloat(get('addBelow')) || 0;
+    const url = get('addUrl');
+    const notes = get('addNotes');
+    if (!year || !make || !model || !price || !miles || !city) {
+      document.getElementById('addStatus').textContent = '⚠ Year, make, model, price, miles, and city are required';
+      document.getElementById('addStatus').style.color = 'var(--bad)';
+      return;
+    }
+    const item = {
+      id: 'custom-' + Date.now(),
+      year: parseInt(year), make, model, price, miles, city, state,
+      dealer, fuel, deal, belowMkt, url, notes
+    };
+    const custom = getCustomListings();
+    custom.push(item);
+    setCustomListings(custom);
+    // Re-render
+    renderCustomRows();
+    document.getElementById('addStatus').textContent = '✓ Added — ' + year + ' ' + make + ' ' + model;
+    document.getElementById('addStatus').style.color = 'var(--good)';
+    resetAddForm();
+    // Recompute everything for the new row
+    refreshAllRows();
+  }
+  window.submitAddListing = submitAddListing;
+
+  function resetAddForm() {
+    ['addYear','addMake','addModel','addPrice','addMiles','addCity','addDealer','addUrl','addNotes'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('addBelow').value = '0';
+    document.getElementById('addState').value = 'AZ';
+    document.getElementById('addFuel').value = 'Regular';
+    document.getElementById('addDeal').value = '';
+  }
+  window.resetAddForm = resetAddForm;
+
+  function renderCustomRows() {
+    // Clear existing custom rows
+    document.querySelectorAll('#batchTable tbody tr.custom-row').forEach(r => r.remove());
+    const tbody = document.querySelector('#batchTable tbody');
+    const custom = getCustomListings();
+    custom.forEach(item => {
+      const tr = document.createElement('tr');
+      tr.className = 'custom-row';
+      tr.dataset.customId = item.id;
+      // Same structure as static rows (10 cells); JS will inject Score, financial cols, star btn
+      const vehicleLabel = `${item.year} ${item.make} ${item.model}`;
+      const location = `${item.city}, ${item.state}`;
+      const belowFmt = item.belowMkt === 0 ? '$0' : (item.belowMkt < 0 ? `−$${Math.abs(item.belowMkt).toLocaleString()}` : `+$${item.belowMkt.toLocaleString()}`);
+      const linkHtml = item.url ? `<a href="${item.url}" target="_blank">→</a>` : '—';
+      tr.innerHTML = `
+        <td><span class="custom-tag">Mine</span>${vehicleLabel}</td>
+        <td class="num">$${item.price.toLocaleString()}</td>
+        <td class="num">${item.miles.toLocaleString()}</td>
+        <td>${location}</td>
+        <td>${item.deal || '—'}</td>
+        <td class="num">${belowFmt}</td>
+        <td>${item.fuel}</td>
+        <td class="num">$0</td>
+        <td>${item.notes || '—'}</td>
+        <td>${linkHtml}</td>
+      `;
+      tbody.insertBefore(tr, tbody.firstChild);
+      // Register dealer info for Maps
+      if (item.dealer && item.city) {
+        LISTING_DEALERS[item.id] = { d: item.dealer, c: item.city, s: item.state };
+      }
+    });
+  }
+
+  function injectRemoveButtons() {
+    document.querySelectorAll('#batchTable tbody tr').forEach(row => {
+      const lastCell = row.cells[row.cells.length - 1];
+      if (lastCell.querySelector('.row-remove')) return;
+      const btn = document.createElement('button');
+      btn.className = 'row-remove';
+      btn.innerHTML = '🗑️';
+      btn.title = row.classList.contains('custom-row') ? 'Delete this custom listing' : 'Hide this listing from the table';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeRow(row);
+      });
+      lastCell.appendChild(btn);
+    });
+  }
+
+  function removeRow(row) {
+    if (row.classList.contains('custom-row')) {
+      const customId = row.dataset.customId;
+      const list = getCustomListings().filter(x => x.id !== customId);
+      setCustomListings(list);
+      row.remove();
+    } else {
+      const listingId = row.dataset.listingId;
+      if (listingId) {
+        const hidden = getHiddenIds();
+        if (!hidden.includes(listingId)) { hidden.push(listingId); setHiddenIds(hidden); }
+      }
+      row.remove();
+    }
+    if (typeof renderStarredSection === 'function') renderStarredSection();
+    if (typeof applyFilters === 'function') applyFilters();
+  }
+
+  function applyHiddenRows() {
+    const hidden = new Set(getHiddenIds());
+    document.querySelectorAll('#batchTable tbody tr').forEach(row => {
+      const id = row.dataset.listingId;
+      if (id && hidden.has(id)) row.remove();
+    });
+  }
+
+  function refreshAllRows() {
+    // After adding/removing rows: compute financials + score for any custom rows, re-inject buttons, refresh filter dropdowns
+    document.querySelectorAll('#batchTable tbody tr.custom-row').forEach(r => {
+      addFinancialColumnsToRow(r);
+      addScoreToRow(r);
+    });
+    injectStarButtons();
+    injectRemoveButtons();
+    populateCityFilter(true);
+    populateMakeFilter(true);
+    applyFilters();
+  }
+
+  // Per-row variants of the column injectors (for new rows added at runtime)
+  function addFinancialColumnsToRow(row) {
+    if (!row || row.cells.length >= 13) return; // already processed
+    const vehicleText = row.cells[0].textContent;
+    const brand = extractBrand(vehicleText);
+    const price = parseFloat(row.cells[1].textContent.replace(/[$,]/g, ''));
+    const miles = parseFloat(row.cells[2].textContent.replace(/[$,]/g, ''));
+    const fuel = row.cells[6].textContent;
+    const mpg = inferMPG(vehicleText);
+    // Remove the placeholder "5-yr net" cell at index 7
+    if (row.cells.length === 10) row.cells[7].remove();
+    let vals;
+    if (isNaN(price) || isNaN(miles) || price < 1000) {
+      vals = ['—', '—', '—'];
+    } else {
+      const fin = compute5yrFinancials(price, mpg, fuel, brand, miles);
+      vals = ['$' + Math.round(fin.cashOut).toLocaleString(),
+              '$' + Math.round(fin.depreciation).toLocaleString(),
+              '$' + Math.round(fin.totalLoss).toLocaleString()];
+    }
+    vals.forEach((v, i) => {
+      const td = document.createElement('td');
+      td.className = 'num';
+      td.textContent = v;
+      if (i === 2 && v !== '—') {
+        const n = parseFloat(v.replace(/[$,]/g, ''));
+        if (n < 40000) td.classList.add('cell-good');
+        else if (n < 44000) td.classList.add('cell-ok');
+        else td.classList.add('cell-bad');
+      }
+      row.insertBefore(td, row.cells[7 + i]);
+    });
+  }
+
+  function addScoreToRow(row) {
+    if (!row || row.querySelector('td:nth-child(2) .score-badge')) return;
+    // At this point row has 12 cells (financial cols injected, score not yet):
+    // 0:Vehicle 1:Price 2:Miles 3:Loc 4:Deal 5:BelowMkt 6:Fuel 7:CashOut 8:Dep 9:TotalLoss 10:Flags 11:Link
+    const vehicleText = row.cells[0].textContent;
+    const brand = extractBrand(vehicleText);
+    const year = extractYear(vehicleText);
+    const price = parseFloat(row.cells[1].textContent.replace(/[$,]/g, ''));
+    const miles = parseFloat(row.cells[2].textContent.replace(/[$,]/g, ''));
+    const location = row.cells[3].textContent;
+    const deal = row.cells[4].textContent;
+    const fuel = row.cells[6].textContent;
+    const totalLoss = parseFloat(row.cells[9].textContent.replace(/[$,]/g, ''));
+    const flags = parseFlags(row.cells[10].textContent);
+    const score = computeScore(price, miles, fuel, brand, location, deal, year, flags, totalLoss);
+    const td = document.createElement('td');
+    td.className = 'score-cell';
+    if (score === null) td.textContent = '—';
+    else {
+      const badge = document.createElement('span');
+      badge.className = 'score-badge ' + scoreClass(score);
+      badge.textContent = score;
+      td.appendChild(badge);
+      row.dataset.score = score;
+    }
+    row.insertBefore(td, row.cells[1]);
+  }
+
   // === Starring ===
   const STARRED_KEY = 'carSearchStarred_v1';
   function getStarred() { try { return JSON.parse(localStorage.getItem(STARRED_KEY)) || []; } catch { return []; } }
@@ -837,8 +1103,12 @@
 
   function injectStarButtons() {
     document.querySelectorAll('#batchTable tbody tr').forEach(row => {
-      const link = row.querySelector('td:last-child a');
-      const listingId = link ? extractListingId(link.href) : null;
+      // Custom rows use their custom id; static rows extract from CarGurus URL
+      let listingId = row.dataset.customId;
+      if (!listingId) {
+        const link = row.querySelector('td:last-child a');
+        listingId = link ? extractListingId(link.href) : null;
+      }
       if (!listingId) return;
       row.dataset.listingId = listingId;
       const cell = row.cells[0];
@@ -900,14 +1170,19 @@
   }
 
   // === City filter helper ===
-  function populateCityFilter() {
+  function populateCityFilter(refresh) {
+    const sel = document.getElementById('filterCity');
+    if (refresh) {
+      const current = sel.value;
+      Array.from(sel.options).slice(1).forEach(o => o.remove()); // keep "All cities"
+      sel.value = current;
+    }
     const cities = new Set();
     document.querySelectorAll('#batchTable tbody tr').forEach(row => {
       const loc = row.cells[4].textContent;
       const m = loc.match(/^([^,]+)/);
       if (m) cities.add(m[1].trim());
     });
-    const sel = document.getElementById('filterCity');
     Array.from(cities).filter(c => c && c !== 'Unknown' && c !== '—').sort().forEach(c => {
       const opt = document.createElement('option');
       opt.value = c;
@@ -919,18 +1194,25 @@
   // === Filters ===
   const TABLE_COLS = { vehicle: 0, score: 1, price: 2, miles: 3, location: 4, deal: 5, fuel: 7 };
 
-  function populateMakeFilter() {
+  function populateMakeFilter(refresh) {
     const table = document.getElementById('batchTable');
+    const sel = document.getElementById('filterMake');
+    if (refresh) {
+      const selected = Array.from(sel.selectedOptions).map(o => o.value);
+      Array.from(sel.options).forEach(o => o.remove());
+      sel.dataset.previouslySelected = JSON.stringify(selected);
+    }
     const makes = new Set();
     table.querySelectorAll('tbody tr').forEach(row => {
       const brand = extractBrand(row.cells[TABLE_COLS.vehicle].textContent);
       if (brand) makes.add(brand);
     });
-    const sel = document.getElementById('filterMake');
+    const previouslySelected = sel.dataset.previouslySelected ? JSON.parse(sel.dataset.previouslySelected) : [];
     Array.from(makes).sort().forEach(m => {
       const opt = document.createElement('option');
       opt.value = m;
       opt.textContent = m.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      if (previouslySelected.includes(m)) opt.selected = true;
       sel.appendChild(opt);
     });
   }
@@ -994,9 +1276,19 @@
     applyFilters();
   }
 
+  // Insert user-added rows + compute their financials/scores
+  renderCustomRows();
+  document.querySelectorAll('#batchTable tbody tr.custom-row').forEach(r => {
+    addFinancialColumnsToRow(r);
+    addScoreToRow(r);
+  });
+  // Remove rows the user has hidden
+  applyHiddenRows();
+
   populateMakeFilter();
   populateCityFilter();
   injectStarButtons();
+  injectRemoveButtons();
   renderStarredSection();
 
   ['filterAZ','filterCity','filterMake','filterModel','filterFuel','filterDeal','minPrice','maxPrice','minMiles','maxMiles'].forEach(id => {
